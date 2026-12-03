@@ -9,9 +9,9 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 ARG SERVICE
 WORKDIR /build
 COPY ${SERVICE}/pom.xml .
-RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline || true
+RUN --mount=type=cache,target=/root/.m2,sharing=locked mvn -B -q dependency:go-offline || true
 COPY ${SERVICE}/src ./src
-RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests \
+RUN --mount=type=cache,target=/root/.m2,sharing=locked mvn -B -q package -DskipTests \
     && cp target/*.jar /build/app.jar
 
 # ---------- runtime stage ----------
