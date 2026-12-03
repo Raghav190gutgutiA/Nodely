@@ -1,5 +1,7 @@
 # Frontend Guide — Building the Nodely Web App
 
+> **The finished web app is implemented in [`frontend/`](../frontend).** This guide explains how it's built and the decisions behind it. Read it alongside the code.
+
 This guide walks you through building a React frontend for the Nodely backend, from an empty folder to a deployed app. The backend is complete; every screen below maps to endpoints in [API.md](API.md).
 
 ## 1. Stack

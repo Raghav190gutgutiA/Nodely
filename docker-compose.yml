@@ -219,6 +219,19 @@ services:
       kafka: { condition: service_healthy }
       discovery-server: { condition: service_healthy }
 
+  # ---------------------------------------------------------------- web app
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:${GATEWAY_PORT:-8080}/api/v1
+    image: nodely/frontend:latest
+    restart: unless-stopped
+    networks: [nodely]
+    ports: ["${FRONTEND_PORT:-5173}:80"]
+    depends_on:
+      api-gateway: { condition: service_healthy }
+
 networks:
   nodely:
 

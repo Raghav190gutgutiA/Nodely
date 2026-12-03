@@ -18,6 +18,12 @@ and get answers grounded in real posts, ranked by how close the authors are in t
                                  to Kafka [post:42]; ask Ravi for an intro."
 ```
 
+## Screenshots
+
+| Feed with AI widgets | Expert discovery (graph-ranked) |
+|---|---|
+| ![Feed](docs/screenshots/feed.png) | ![Experts](docs/screenshots/experts.png) |
+
 ## Features
 
 | Area | What it does |
@@ -28,12 +34,13 @@ and get answers grounded in real posts, ranked by how close the authors are in t
 | **Notifications** | Kafka-driven: notify connections of new posts and authors of likes |
 | **Uploads** | Pluggable storage: local volume (default), Cloudinary or Google Cloud Storage |
 | **GraphRAG (AI)** | Ask questions over the network, semantic search, find experts, "people you may know", trending topics |
+| **Web app** | React 19 + TypeScript + Tailwind: feed, profiles, network, notifications, Ask AI chat with cited sources, Discover |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    FE[Frontend] -->|REST + JWT| GW[API Gateway :8080]
+    FE[React web app :5173] -->|REST + JWT| GW[API Gateway :8080]
     GW --> US[user-service]
     GW --> PS[posts-service]
     GW --> CS[connections-service]
@@ -71,7 +78,7 @@ flowchart LR
 
 Java 21 · Spring Boot 3 · Spring Cloud Gateway · Netflix Eureka · OpenFeign · Spring Data JPA · Spring Data Neo4j ·
 **Spring AI 1.1 (Google GenAI / Gemini)** · Apache Kafka (KRaft) · PostgreSQL 16 · Neo4j 5 (vector index) ·
-JWT (jjwt) · Docker / Docker Compose · Kubernetes
+JWT (jjwt) · React 19 · TypeScript · Vite · Tailwind CSS · TanStack Query · Docker / Docker Compose · Kubernetes
 
 ## Quick start
 
@@ -88,6 +95,7 @@ docker compose ps             # wait until every service is "healthy"
 
 | URL | What |
 |---|---|
+| http://localhost:5173 | **Web app** |
 | http://localhost:8080 | API Gateway (all REST APIs) |
 | http://localhost:8761 | Eureka dashboard |
 | http://localhost:7474 | Neo4j Browser (user `neo4j`, password from `.env`) |
@@ -118,7 +126,8 @@ curl -X POST localhost:8080/api/v1/ai/core/ask -H "Authorization: Bearer $TOKEN"
 | [docs/GRAPHRAG.md](docs/GRAPHRAG.md) | How the Spring AI GraphRAG pipeline works, graph schema, Cypher, tuning |
 | [docs/API.md](docs/API.md) | Complete REST API reference with examples |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Local, cloud VM and Kubernetes deployment; configuration reference |
-| [docs/FRONTEND_GUIDE.md](docs/FRONTEND_GUIDE.md) | Step-by-step guide to building the React frontend |
+| [docs/FRONTEND_GUIDE.md](docs/FRONTEND_GUIDE.md) | How the React frontend is built (architecture, API layer, pages) |
+| [frontend/README.md](frontend/README.md) | Running the web app in development |
 
 ## Project layout
 
@@ -132,6 +141,7 @@ curl -X POST localhost:8080/api/v1/ai/core/ask -H "Authorization: Bearer $TOKEN"
 ├── notification-service/   notifications (PostgreSQL)
 ├── uploader-service/       file storage (local / Cloudinary / GCS)
 ├── ai-service/             GraphRAG (Spring AI + Gemini + Neo4j)
+├── frontend/               React + TypeScript web app (Vite, Tailwind)
 ├── deploy/                 infra bootstrap (Postgres init script)
 ├── k8s/                    Kubernetes manifests
 ├── docs/                   documentation

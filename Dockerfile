@@ -18,7 +18,8 @@ RUN --mount=type=cache,target=/root/.m2,sharing=locked mvn -B -q package -DskipT
 FROM eclipse-temurin:21-jre
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --uid 1001 --create-home nodely
+    && useradd --system --uid 1001 --create-home nodely \
+    && mkdir -p /data/uploads && chown nodely /data/uploads
 WORKDIR /app
 COPY --from=build /build/app.jar app.jar
 USER nodely
