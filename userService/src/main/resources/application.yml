@@ -1,0 +1,25 @@
+spring:
+  application.name: user-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/userDB}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa.hibernate.ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.LongSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 9020
+  servlet.context-path: /users
+
+# Must be identical in api-gateway. At least 32 characters (HS256).
+jwt.secretKey: ${JWT_SECRET:change-me-local-dev-secret-key-at-least-32-chars}
+
+eureka:
+  client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance.prefer-ip-address: true
+
+management.endpoints.web.exposure.include: health,info

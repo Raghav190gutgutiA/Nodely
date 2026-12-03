@@ -1,0 +1,10 @@
+**/target
+**/.idea
+**/.vscode
+**/*.iml
+**/.DS_Store
+**/uploaded-files
+.git
+.env
+k8s
+docs

@@ -1,0 +1,54 @@
+spring:
+  application.name: ai-service
+
+  neo4j:
+    uri: ${NEO4J_URI:bolt://localhost:7687}
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD:password}
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.LongDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json:
+          trusted.packages: com.nodely.*
+
+  ai:
+    google:
+      genai:
+        # Free key: https://aistudio.google.com/apikey
+        api-key: ${GEMINI_API_KEY:not-configured}
+        chat:
+          options:
+            model: ${GEMINI_CHAT_MODEL:gemini-2.5-flash}
+            temperature: 0.2
+        embedding:
+          api-key: ${GEMINI_API_KEY:not-configured}
+          text:
+            options:
+              model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+              dimensions: ${nodely.ai.embedding-dimensions}
+
+server:
+  port: 9060
+  servlet.context-path: /ai
+
+eureka:
+  client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance.prefer-ip-address: true
+
+management.endpoints.web.exposure.include: health,info
+
+nodely:
+  ai:
+    embedding-dimensions: ${EMBEDDING_DIMENSIONS:768}
+    # Number of posts retrieved by vector search before graph expansion
+    top-k: ${GRAPHRAG_TOP_K:6}
+    # Minimum cosine similarity for a post to be used as context
+    min-score: ${GRAPHRAG_MIN_SCORE:0.55}

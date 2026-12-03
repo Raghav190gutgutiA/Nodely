@@ -1,0 +1,10 @@
+﻿# Kubernetes profile: no Eureka, routes point at Kubernetes services.
+eureka.client.enabled: false
+spring.cloud.discovery.enabled: false
+
+USER_SERVICE_URI: http://user-service
+POSTS_SERVICE_URI: http://posts-service
+CONNECTIONS_SERVICE_URI: http://connections-service
+NOTIFICATION_SERVICE_URI: http://notification-service
+UPLOADER_SERVICE_URI: http://uploader-service
+AI_SERVICE_URI: http://ai-service

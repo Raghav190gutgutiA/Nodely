@@ -1,0 +1,35 @@
+spring:
+  application.name: uploader-service
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 9050
+  servlet.context-path: /uploads
+
+eureka:
+  client.service-url.defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance.prefer-ip-address: true
+
+management.endpoints.web.exposure.include: health,info
+
+# Storage backend: local | cloudinary | gcs
+uploader:
+  provider: ${UPLOADER_PROVIDER:local}
+  local:
+    directory: ${UPLOADER_LOCAL_DIR:./uploaded-files}
+    # Public URL prefix the browser uses to fetch files (through the API Gateway)
+    public-base-url: ${UPLOADER_PUBLIC_BASE_URL:http://localhost:8080/api/v1/uploads/file}
+
+# Never commit real credentials - supply them through environment variables / .env
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+
+gcloud:
+  storage-bucket-name: ${GCS_BUCKET_NAME:}
+  # Full JSON of a GCP service-account key
+  storage-access-key: ${GCS_SERVICE_ACCOUNT_JSON:}

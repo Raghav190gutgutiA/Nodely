@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connections-service
+  labels:
+    app: connections-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: connections-service
+  template:
+    metadata:
+      labels:
+        app: connections-service
+    spec:
+      containers:
+        - name: connections-service
+          image: ${DOCKER_USER}/nodely-connections-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9030
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: k8s
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092
+            - name: NEO4J_URI
+              value: "bolt://connections-db:7687"
+            - name: NEO4J_USERNAME
+              value: "neo4j"
+            - name: NEO4J_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: nodely-secrets
+                  key: NEO4J_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: connections-service
+spec:
+  selector:
+    app: connections-service
+  ports:
+    - port: 80
+      targetPort: 9030

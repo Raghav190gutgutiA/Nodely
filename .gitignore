@@ -1,0 +1,29 @@
+# Build output
+target/
+!.mvn/wrapper/maven-wrapper.jar
+**/uploaded-files/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.sts4-cache/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Secrets - never commit
+.env
+*.env.local
+k8s/secrets.yml
+
+# Tooling
+.claude/
+CLAUDE.md
