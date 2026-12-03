@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: connections-db
-        image: neo4j:5.26-community
+        image: neo4j:5.26.10-community
         resources:
           limits:
             cpu: "200m"

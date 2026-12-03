@@ -20,6 +20,7 @@ Three ways to run Nodely:
 | `JWT_SECRET` | **yes** | — | api-gateway, user-service (must match) |
 | `POSTGRES_PASSWORD` | | `nodely-postgres` | postgres, user/posts/notification |
 | `NEO4J_PASSWORD` | | `nodely-neo4j` (8+ chars) | neo4j, connections, ai |
+| `GATEWAY_PORT` | | `8080` | host port of the API Gateway (change if 8080 is in use, e.g. by Tomcat) |
 | `CORS_ALLOWED_ORIGINS` | | `http://localhost:5173,http://localhost:3000` | api-gateway |
 | `UPLOADER_PROVIDER` | | `local` | uploader-service (`local`, `cloudinary`, `gcs`) |
 | `UPLOADER_PUBLIC_BASE_URL` | | `http://localhost:8080/api/v1/uploads/file` | uploader-service |
@@ -134,6 +135,7 @@ Notes:
 | Symptom | Fix |
 |---|---|
 | AI endpoints return **503** | Set `GEMINI_API_KEY` in `.env`, then `docker compose up -d ai-service`, then `POST /api/v1/ai/core/admin/reindex` |
+| `ports are not available ... 8080` | Another program uses 8080. Set `GATEWAY_PORT=8088` (and `UPLOADER_PUBLIC_BASE_URL`) in `.env` |
 | Gateway returns **503 / 500** right after startup | Services are still registering with Eureka (~30 s). Wait and retry. |
 | **401** on every request | Missing `Bearer ` prefix, expired token (100 min), or `JWT_SECRET` differs between gateway and user-service |
 | Containers restart with exit code 137 | Not enough memory. Give Docker 6-8 GB. |
